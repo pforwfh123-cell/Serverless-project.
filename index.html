@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visitor Counter Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f4f4f4;
+    }
+    .box {
+      background: white;
+      width: 350px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      font-size: 20px;
+      color: #555;
+    }
+    span {
+      font-weight: bold;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Welcome to My Website</h1>
+    <p>Visitor Count: <span id="visitor-count">Loading...</span></p>
+  </div>
+
+  <script>
+    fetch('https://l6asrztmn6.execute-api.us-east-1.amazonaws.com/dev')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('visitor-count').textContent = data.visitorCount;
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('visitor-count').textContent = 'Error';
+      });
+  </script>
+</body>
+</html>
